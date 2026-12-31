@@ -66,6 +66,7 @@ class GuiCoreTests(unittest.TestCase):
                 "--no-remote-components",
                 "--plugin-dirs", r"C:\app",
                 "--js-runtimes", r"deno:C:\deno.exe",
+                "--encoding", "utf-8",
             ],
         )
 
@@ -508,6 +509,24 @@ class GuiCoreTests(unittest.TestCase):
             self.assertIsNone(find_deno())
 
     # --- Windows Silent Process Flags ---
+
+    def test_text_pipes_decode_utf8_tool_output(self):
+        script = "import sys; sys.stderr.buffer.write(bytes.fromhex(sys.argv[1])); raise SystemExit(1)"
+        message = "開啟失敗：描画影片🎬.mp4"
+        proc = gui_core.popen_silent(
+            [sys.executable, "-c", script, message.encode("utf-8").hex()],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        )
+        self.assertEqual(proc.communicate(timeout=30)[1], message)
+
+    def test_text_pipes_survive_undecodable_bytes(self):
+        script = "import sys; sys.stdout.buffer.write(bytes([255]) + b'ok')"
+        proc = gui_core.popen_silent([sys.executable, "-c", script], stdout=subprocess.PIPE, text=True)
+        self.assertEqual(proc.communicate(timeout=30)[0], "\ufffdok")
+
+    def test_ytdlp_output_encoding_matches_pipe_decoding(self):
+        args = gui_core.build_ytdlp_common_args()
+        self.assertEqual(args[args.index("--encoding") + 1], "utf-8")
 
     def test_silent_subprocess_flags(self):
         flags = get_subprocess_silent_flags()

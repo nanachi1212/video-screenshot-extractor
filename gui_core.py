@@ -108,6 +108,10 @@ def popen_silent(cmd: list[str], **kwargs) -> subprocess.Popen:
         kwargs["creationflags"] = opts["creationflags"]
     if "startupinfo" in opts and "startupinfo" not in kwargs:
         kwargs["startupinfo"] = opts["startupinfo"]
+    if kwargs.get("text"):
+        # FFmpeg always writes UTF-8; the Windows locale codec (cp950) fails on it.
+        kwargs.setdefault("encoding", "utf-8")
+        kwargs.setdefault("errors", "replace")
     return subprocess.Popen(cmd, **kwargs)
 
 
@@ -341,6 +345,8 @@ def build_ytdlp_common_args(
         args.extend(["--js-runtimes", f"deno:{js_runtime}"])
     if ffmpeg_location:
         args.extend(["--ffmpeg-location", ffmpeg_location])
+    # Match popen_silent's decoding and keep title characters missing from the locale codec.
+    args.extend(["--encoding", "utf-8"])
     return args
 
 
