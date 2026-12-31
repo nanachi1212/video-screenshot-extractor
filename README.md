@@ -246,7 +246,7 @@ VideoScreenshotExtractor-Setup
 例如目前版本：
 
 ```text
-VideoScreenshotExtractor-Setup-v2.8.2.exe
+VideoScreenshotExtractor-Setup-v2.8.3.exe
 ```
 
 安裝後可從：
@@ -271,7 +271,7 @@ VideoScreenshotExtractor-Portable
 例如：
 
 ```text
-VideoScreenshotExtractor-Portable-v2.8.2.zip
+VideoScreenshotExtractor-Portable-v2.8.3.zip
 ```
 
 解壓縮後即可使用。
@@ -412,6 +412,15 @@ Example Video [abc123]\
 
 ---
 
+# 🆕 v2.8.3 修正
+
+- 修正影片資訊含中文時，MP3 轉檔失敗只顯示「None」，現在會顯示完整原因
+- 影片標題保留簡體字、日文漢字與表情符號等 Big5 沒有的字元
+
+**[v2.8.2 → v2.8.3](https://github.com/nanachi1212/video-screenshot-extractor/compare/v2.8.2...v2.8.3)**
+
+---
+
 # 🆕 v2.8.2 修正
 
 - YouTube 偶發拒絕下載連結（HTTP 403）時，自動重新取得連結再試，最多共 5 次
@@ -498,7 +507,7 @@ v2.7.0 是一次以「一般使用者可以直接安裝使用」為主要目標�
 
 # 🧩 內建執行元件
 
-目前 v2.8.2 使用：
+目前 v2.8.3 使用：
 
 | 元件 | 版本 | 用途 |
 |---|---:|---|
@@ -526,7 +535,7 @@ SHA256SUMS.txt
 在 Windows PowerShell 中執行：
 
 ```powershell
-Get-FileHash ".\VideoScreenshotExtractor-Setup-v2.8.2.exe" -Algorithm SHA256
+Get-FileHash ".\VideoScreenshotExtractor-Setup-v2.8.3.exe" -Algorithm SHA256
 ```
 
 將結果與：
@@ -699,7 +708,7 @@ Inno Setup 6
 每次正式版本 tag，例如：
 
 ```text
-v2.8.2
+v2.8.3
 ```
 
 推送到 GitHub 後，GitHub Actions 會自動執行：

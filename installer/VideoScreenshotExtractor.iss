@@ -1,6 +1,6 @@
 ﻿; Script generated for Video Screenshot Extractor (影片配圖擷取器)
 #ifndef MyAppVersion
-#define MyAppVersion "2.8.2"
+#define MyAppVersion "2.8.3"
 #endif
 
 #define MyAppName "Video Screenshot Extractor"
