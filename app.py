@@ -35,7 +35,7 @@ from gui_core import (
 )
 from version import APP_NAME_ZH, VERSION
 
-DOWNLOAD_ATTEMPTS = 3
+DOWNLOAD_ATTEMPTS = 5
 
 
 class App(tk.Tk):

@@ -246,7 +246,7 @@ VideoScreenshotExtractor-Setup
 例如目前版本：
 
 ```text
-VideoScreenshotExtractor-Setup-v2.8.1.exe
+VideoScreenshotExtractor-Setup-v2.8.2.exe
 ```
 
 安裝後可從：
@@ -271,7 +271,7 @@ VideoScreenshotExtractor-Portable
 例如：
 
 ```text
-VideoScreenshotExtractor-Portable-v2.8.1.zip
+VideoScreenshotExtractor-Portable-v2.8.2.zip
 ```
 
 解壓縮後即可使用。
@@ -412,6 +412,15 @@ Example Video [abc123]\
 
 ---
 
+# 🆕 v2.8.2 修正
+
+- YouTube 偶發拒絕下載連結（HTTP 403）時，自動重新取得連結再試，最多共 5 次
+- 下載失敗時顯示 yt-dlp 的實際錯誤原因，不再只顯示「返回碼：1」
+
+**[v2.8.1 → v2.8.2](https://github.com/nanachi1212/video-screenshot-extractor/compare/v2.8.1...v2.8.2)**
+
+---
+
 # 🆕 v2.8.1 修正
 
 - 修正 Threads 文字貼文內嵌 Instagram Reel 時顯示「沒有可下載的影片」，現在可正常下載該影片並擷取截圖
@@ -489,7 +498,7 @@ v2.7.0 是一次以「一般使用者可以直接安裝使用」為主要目標�
 
 # 🧩 內建執行元件
 
-目前 v2.8.1 使用：
+目前 v2.8.2 使用：
 
 | 元件 | 版本 | 用途 |
 |---|---:|---|
@@ -517,7 +526,7 @@ SHA256SUMS.txt
 在 Windows PowerShell 中執行：
 
 ```powershell
-Get-FileHash ".\VideoScreenshotExtractor-Setup-v2.8.1.exe" -Algorithm SHA256
+Get-FileHash ".\VideoScreenshotExtractor-Setup-v2.8.2.exe" -Algorithm SHA256
 ```
 
 將結果與：
@@ -690,7 +699,7 @@ Inno Setup 6
 每次正式版本 tag，例如：
 
 ```text
-v2.8.1
+v2.8.2
 ```
 
 推送到 GitHub 後，GitHub Actions 會自動執行：

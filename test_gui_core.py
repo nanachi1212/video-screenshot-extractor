@@ -352,6 +352,43 @@ class GuiCoreTests(unittest.TestCase):
         self.assertIn(("cancelled", None), events)
         self.assertIsNone(state.active_process)
 
+    def _run_downloads(self, results):
+        """Run the worker against scripted yt-dlp results; return (events, download starts)."""
+        state = self._worker_state()
+        procs = []
+        for code, lines in results:
+            proc = MagicMock(stdout=iter(lines))
+            proc.wait.return_value = code
+            procs.append(proc)
+        with tempfile.TemporaryDirectory() as folder, \
+                patch("app.resolve_task_name", return_value="Title"), \
+                patch("app.get_safe_output_dir", return_value=Path(folder) / "Title"), \
+                patch("app.popen_silent", side_effect=procs) as popen:
+            events = self._run_mock_worker(state)
+        return events, popen.call_count
+
+    def test_download_retries_after_http_403(self):
+        forbidden = (1, ["ERROR: unable to download video data: HTTP Error 403: Forbidden\n"])
+        events, starts = self._run_downloads([forbidden, (0, ["[download] 100% of 1MiB\n"])])
+        kinds = [kind for kind, _ in events]
+        self.assertEqual(starts, 2)
+        self.assertIn("success", kinds)
+        self.assertNotIn("error", kinds)
+
+    def test_download_403_retries_are_bounded_and_report_cause(self):
+        forbidden = "ERROR: unable to download video data: HTTP Error 403: Forbidden\n"
+        events, starts = self._run_downloads([(1, [forbidden])] * app.DOWNLOAD_ATTEMPTS)
+        self.assertEqual(starts, app.DOWNLOAD_ATTEMPTS)
+        errors = [value for kind, value in events if kind == "error"]
+        self.assertEqual(len(errors), 1)
+        self.assertIn("HTTP Error 403", errors[0]["raw_error"])
+        self.assertIn("403", errors[0]["user_msg"])
+
+    def test_download_does_not_retry_other_failures(self):
+        events, starts = self._run_downloads([(1, ["ERROR: Video unavailable\n"])])
+        self.assertEqual(starts, 1)
+        self.assertIn("error", [kind for kind, _ in events])
+
     def test_extract_video_id_normalizes_trailing_hostname_dot(self):
         cases = {
             "https://WWW.FACEBOOK.COM./reel/1402267627510544/": ("Facebook", "1402267627510544"),
